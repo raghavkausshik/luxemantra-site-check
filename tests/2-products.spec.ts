@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { record, watch, newProblems } from './helpers';
+import { test, expect, go, record, watch, newProblems } from './helpers';
 
 test('products: each product page has price, image and Add to cart', async ({ page, request }) => {
   const res = await request.get('/wp-json/wc/store/v1/products?per_page=100');
@@ -9,7 +8,7 @@ test('products: each product page has price, image and Add to cart', async ({ pa
   const report: any[] = [];
   for (const p of products) {
     const problems = watch(page);
-    await page.goto(p.permalink);
+    await go(page, p.permalink);
     const hasButton = await page.locator('button.single_add_to_cart_button, button[name="add-to-cart"]').first().isVisible().catch(() => false);
     const imgOk = await page.locator('.woocommerce-product-gallery img').first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0).catch(() => false);
     const priceText = (await page.locator('.summary .price, .elementor-widget-woocommerce-product-price .price').first().innerText().catch(() => '')).replace(/\s+/g, ' ');

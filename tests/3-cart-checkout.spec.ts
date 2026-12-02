@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { CART, CHECKOUT, record, watch, newProblems, xmasSaleActive } from './helpers';
+import { test, expect, go, CART, CHECKOUT, record, watch, newProblems, xmasSaleActive } from './helpers';
 
 const euro = (s: string) => Number((s.match(/€\s?([\d,]+\.\d{2})/) || [])[1]?.replace(',', '') ?? NaN);
 
@@ -10,18 +9,18 @@ test('cart and checkout: add, update, coupon, payment methods', async ({ page })
   const out: Record<string, unknown> = {};
 
   // 1. Add the Christmas Trio from its product page.
-  await page.goto('/product/ultimate-skin-trio-ireland/');
+  await go(page, '/product/ultimate-skin-trio-ireland/');
   await page.locator('button.single_add_to_cart_button').first().click();
   await expect(page.locator('.woocommerce-message')).toContainText(/added to your (cart|basket)/i);
   out.addToCart = 'ok';
 
   // 2. Add Sun Protect+ too, via the product page.
-  await page.goto('/product/spf-moisturiser-ireland/');
+  await go(page, '/product/spf-moisturiser-ireland/');
   await page.locator('button.single_add_to_cart_button').first().click();
   await expect(page.locator('.woocommerce-message')).toBeVisible();
 
   // 3. Cart: two lines, totals add up.
-  await page.goto(CART);
+  await go(page, CART);
   const rows = page.locator('tr.cart_item, .woocommerce-cart-form__cart-item');
   await expect(rows).toHaveCount(2);
   const lineTotals = await rows.locator('.product-subtotal').allInnerTexts();
@@ -61,7 +60,7 @@ test('cart and checkout: add, update, coupon, payment methods', async ({ page })
   out.removeItem = 'ok';
 
   // 7. Checkout loads with the form and payment methods. Do NOT place an order.
-  await page.goto(CHECKOUT);
+  await go(page, CHECKOUT);
   await expect(page.locator('#billing_email')).toBeVisible({ timeout: 20000 });
   await expect(page.locator('#billing_postcode')).toBeVisible();
   await page.waitForTimeout(6000); // let payment iframes load

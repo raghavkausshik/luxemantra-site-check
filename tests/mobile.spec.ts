@@ -1,15 +1,14 @@
-import { test, expect } from '@playwright/test';
-import { CART, record } from './helpers';
+import { test, expect, go, CART, record } from './helpers';
 
 test('mobile: menu opens and key pages fit the screen', async ({ page }) => {
-  await page.goto('/');
+  await go(page, '/');
   await page.locator('.elementor-menu-toggle').first().click();
   const menu = page.locator('nav.elementor-nav-menu--dropdown a', { hasText: 'Shop' }).first();
   await expect(menu).toBeVisible({ timeout: 5000 });
 
   const overflow: Record<string, boolean> = {};
   for (const u of ['/', '/product/ultimate-skin-trio-ireland/', CART]) {
-    await page.goto(u);
+    await go(page, u);
     overflow[u] = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   }
   await page.screenshot({ path: 'results/mobile-home.png' });

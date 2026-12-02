@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { record } from './helpers';
+import { test, expect, go, record } from './helpers';
 
 // Every page, post and product the site publishes, plus every internal link on the homepage, must load.
 test('crawl: every page returns 200', async ({ page, request, baseURL }) => {
@@ -10,7 +9,7 @@ test('crawl: every page returns 200', async ({ page, request, baseURL }) => {
     if (res.ok()) for (const item of await res.json()) urls.add(new URL(item.link).pathname);
   }
 
-  await page.goto('/');
+  await go(page, '/');
   const links = await page.$$eval('a[href]', (as) => as.map((a) => (a as HTMLAnchorElement).href));
   for (const l of links) {
     const u = new URL(l);

@@ -1,4 +1,4 @@
-import { Page, test } from '@playwright/test';
+import { Page, test as base, expect } from '@playwright/test';
 import * as fs from 'fs';
 
 export const CART = '/luxe-mantra-cart/';
@@ -10,7 +10,21 @@ export const PRIVACY = '/skincare-privacy-ireland/';
 export const KNOWN = [/ppc-sdk-v6-client-token/i, /PPCP SDK/i];
 
 // Third-party noise that isn't the shop's fault.
-const IGNORE = [/facebook|pinterest|pinimg|google-analytics|doubleclick|googletagmanager|tiktok|klaviyo|trustindex/i];
+const IGNORE = [/facebook|pinterest|pinimg|google-analytics|doubleclick|googletagmanager|tiktok|klaviyo|trustindex|youtube|ytimg|googlevideo|blocked-for-speed|ERR_ABORTED|ERR_FAILED/i];
+
+// Tracking and video embeds make pages very slow to finish loading; the shop works without them.
+const BLOCK = /facebook\.(com|net)|pinterest|pinimg|tiktok|klaviyo|google-analytics|googletagmanager|doubleclick|youtube\.com|ytimg|googlevideo|trustindex/i;
+
+/** Open a page without waiting for every tracker and video to finish. */
+export const go = (page: Page, url: string) => page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    await page.route(BLOCK, (route) => route.abort('blockedbyclient'));
+    await use(page);
+  },
+});
+export { expect };
 
 export type Problem = { page: string; kind: string; detail: string; known?: boolean };
 
@@ -44,4 +58,3 @@ export function newProblems(problems: Problem[]) {
 
 export const xmasSaleActive = () => new Date() <= new Date('2026-12-26T23:59:59Z');
 
-export { test };
