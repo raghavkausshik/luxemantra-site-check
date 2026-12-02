@@ -10,7 +10,12 @@ test('products: each product page has price, image and Add to cart', async ({ pa
     const problems = watch(page);
     await go(page, p.permalink);
     const hasButton = await page.locator('button.single_add_to_cart_button, button[name="add-to-cart"]').first().isVisible().catch(() => false);
-    const imgOk = await page.locator('.woocommerce-product-gallery img').first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0).catch(() => false);
+    // Main product image (the site uses the WCGS gallery slider; fall back to the standard WooCommerce gallery).
+    const mainImg = page.locator('.wcgs-slider-image img, .woocommerce-product-gallery img').first();
+    const imgOk = await expect
+      .poll(async () => mainImg.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0).catch(() => false), { timeout: 20000 })
+      .toBe(true)
+      .then(() => true, () => false);
     const priceText = (await page.locator('.summary .price, .elementor-widget-woocommerce-product-price .price').first().innerText().catch(() => '')).replace(/\s+/g, ' ');
     report.push({
       name: p.name,

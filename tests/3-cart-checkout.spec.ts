@@ -21,10 +21,11 @@ test('cart and checkout: add, update, coupon, payment methods', async ({ page })
 
   // 3. Cart: two lines, totals add up.
   await go(page, CART);
-  const rows = page.locator('tr.cart_item, .woocommerce-cart-form__cart-item');
+  // Only the main cart table (the header mini-cart also lists items, twice).
+  const rows = page.locator('form.woocommerce-cart-form tr.cart_item');
   await expect(rows).toHaveCount(2);
   const lineTotals = await rows.locator('.product-subtotal').allInnerTexts();
-  const subtotal = euro(await page.locator('.cart-subtotal td, .cart_totals .cart-subtotal').first().innerText());
+  const subtotal = euro(await page.locator('.cart_totals .cart-subtotal td').first().innerText());
   const sumLines = lineTotals.map(euro).reduce((a, b) => a + b, 0);
   out.cart = { lineTotals, subtotal, sumLines };
   expect.soft(Math.abs(subtotal - sumLines), 'cart subtotal equals sum of lines').toBeLessThan(0.01);
@@ -36,7 +37,8 @@ test('cart and checkout: add, update, coupon, payment methods', async ({ page })
   const updateBtn = page.locator('button[name="update_cart"]');
   if (await updateBtn.isVisible().catch(() => false)) await updateBtn.click({ force: true });
   await expect(page.locator('.woocommerce-message, .woocommerce-info').filter({ hasText: /updated/i })).toBeVisible({ timeout: 15000 });
-  const subtotalAfter = euro(await page.locator('.cart-subtotal td, .cart_totals .cart-subtotal').first().innerText());
+  await expect.poll(async () => euro(await page.locator('.cart_totals .cart-subtotal td').first().innerText()), { timeout: 15000 }).toBeGreaterThan(subtotal);
+  const subtotalAfter = euro(await page.locator('.cart_totals .cart-subtotal td').first().innerText());
   out.quantityUpdate = { before: subtotal, after: subtotalAfter };
   expect.soft(subtotalAfter, 'subtotal increases after qty change').toBeGreaterThan(subtotal);
 
@@ -45,7 +47,8 @@ test('cart and checkout: add, update, coupon, payment methods', async ({ page })
     await page.locator('#coupon_code').fill('XMAS20');
     await page.locator('button[name="apply_coupon"]').click();
     await expect(page.locator('.woocommerce-message, .woocommerce-error').first()).toBeVisible({ timeout: 15000 });
-    const discountText = await page.locator('.cart-discount td').first().innerText().catch(() => '');
+    await expect(page.locator('.cart_totals .cart-discount td').first()).toBeVisible({ timeout: 15000 });
+    const discountText = await page.locator('.cart_totals .cart-discount td').first().innerText().catch(() => '');
     const discount = euro(discountText);
     const expected = Math.round(subtotalAfter * 0.2 * 100) / 100;
     out.coupon = { code: 'XMAS20', discount, expected };

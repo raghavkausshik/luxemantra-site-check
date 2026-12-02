@@ -40,7 +40,8 @@ export function watch(page: Page) {
     if (IGNORE.some((r) => r.test(detail))) return;
     problems.push({ page: page.url(), kind, detail: detail.slice(0, 300), known: KNOWN.some((r) => r.test(detail)) });
   };
-  page.on('console', (m) => m.type() === 'error' && add('console', m.text()));
+  // "Failed to load resource" console lines repeat what the request/response listeners record (with the URL), so skip them.
+  page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/i.test(m.text()) && add('console', m.text()));
   page.on('pageerror', (e) => add('js-exception', e.message));
   page.on('requestfailed', (r) => add('request-failed', `${r.url()} (${r.failure()?.errorText})`));
   page.on('response', (r) => r.status() >= 400 && add(`http-${r.status()}`, r.url()));
