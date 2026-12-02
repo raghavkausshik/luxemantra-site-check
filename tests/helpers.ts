@@ -21,6 +21,11 @@ export const go = (page: Page, url: string) => page.goto(url, { waitUntil: 'domc
 export const test = base.extend({
   page: async ({ page }, use) => {
     await page.route(BLOCK, (route) => route.abort('blockedbyclient'));
+    // The "Sign up & get 15% off" Elementor popup covers the page for new visitors.
+    // Close it the way a shopper would whenever it appears, then carry on.
+    await page.addLocatorHandler(page.locator('.elementor-popup-modal .dialog-close-button').first(), async (close) => {
+      await close.click({ timeout: 5_000 }).catch(() => {});
+    });
     await use(page);
   },
 });
