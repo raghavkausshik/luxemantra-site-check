@@ -6,13 +6,17 @@ on:
     - cron: '20 15 * * 5'
   workflow_dispatch: # lets you run it any time from the Actions tab
 
+concurrency:
+  group: site-check
+  cancel-in-progress: true # a new run stops any older one still going
+
 permissions:
   contents: write # lets the run publish its results to the "results" branch
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
