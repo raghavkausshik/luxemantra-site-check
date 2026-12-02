@@ -1,0 +1,12 @@
+{
+  "name": "luxemantra-site-check",
+  "private": true,
+  "description": "Weekly automated health check of luxemantra.ie (pages, cart, coupon, checkout, account). Never places orders or logs in.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^26.6.11"
+  }
+}
