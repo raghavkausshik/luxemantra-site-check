@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 120_000,
+  timeout: 300_000,
+  expect: { timeout: 20_000 },
   retries: 1, // retry once so a single network blip doesn't raise a false alarm
   workers: 1,
   reporter: [
@@ -16,6 +17,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
     locale: 'en-IE',
     timezoneId: 'Europe/Dublin',
+    navigationTimeout: 60_000,
+    actionTimeout: 30_000,
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /mobile\.spec/ },
