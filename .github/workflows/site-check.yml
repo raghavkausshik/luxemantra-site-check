@@ -1,0 +1,53 @@
+name: Weekly site check
+
+on:
+  schedule:
+    # GitHub schedules run in UTC. 15:20 UTC = 15:20 Irish time in winter (16:20 in summer).
+    - cron: '20 15 * * 5'
+  workflow_dispatch: # lets you run it any time from the Actions tab
+
+permissions:
+  contents: write # lets the run publish its results to the "results" branch
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Run checks
+        id: tests
+        run: npx playwright test
+        continue-on-error: true # always upload results, even when checks fail
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check-results
+          path: |
+            results/
+            test-results/
+          retention-days: 30
+      - name: Publish latest results to the "results" branch
+        if: always()
+        run: |
+          mkdir -p /tmp/pub
+          cp results/findings.json /tmp/pub/ 2>/dev/null || echo '{}' > /tmp/pub/findings.json
+          cp results/results.json /tmp/pub/ 2>/dev/null || true
+          echo "${{ steps.tests.outcome }}" > /tmp/pub/outcome.txt
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > /tmp/pub/run-at.txt
+          echo "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /tmp/pub/run-url.txt
+          cd /tmp/pub
+          git init -q && git checkout -q -b results
+          git config user.name "site-check-bot" && git config user.email "actions@github.com"
+          git add . && git commit -qm "Site check results $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" results
+      - name: Mark run as failed if any check failed
+        if: steps.tests.outcome == 'failure'
+        run: |
+          echo "One or more site checks failed. See the site-check-results artifact."
+          exit 1
