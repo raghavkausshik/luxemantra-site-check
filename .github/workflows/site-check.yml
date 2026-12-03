@@ -28,6 +28,9 @@ jobs:
         id: tests
         run: npx playwright test
         continue-on-error: true # always upload results, even when checks fail
+      - name: Write plain-English results table (shown on the run page)
+        if: always()
+        run: node scripts/summary.mjs
       - name: Upload results
         uses: actions/upload-artifact@v4
         with:
@@ -42,6 +45,7 @@ jobs:
           mkdir -p /tmp/pub
           cp results/findings.json /tmp/pub/ 2>/dev/null || echo '{}' > /tmp/pub/findings.json
           cp results/results.json /tmp/pub/ 2>/dev/null || true
+          cp results/summary.md /tmp/pub/ 2>/dev/null || true
           echo "${{ steps.tests.outcome }}" > /tmp/pub/outcome.txt
           date -u +"%Y-%m-%dT%H:%M:%SZ" > /tmp/pub/run-at.txt
           echo "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /tmp/pub/run-url.txt
