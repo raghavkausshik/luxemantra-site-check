@@ -1,0 +1,130 @@
+{
+  "crawl": {
+    "checked": 26,
+    "broken": [],
+    "socialBroken": [],
+    "leftovers": [
+      "/member-login-portal/",
+      "/home-copy/"
+    ],
+    "euRefs": 0
+  },
+  "generatedAt": "2026-12-04T22:40:30.031Z",
+  "products": [
+    {
+      "name": "Christmas Special &#8211; Ultimate Trio",
+      "url": "https://luxemantra.ie/product/ultimate-skin-trio-ireland/",
+      "inStock": true,
+      "onSale": true,
+      "price": 95.99,
+      "regular": 115.97,
+      "priceShown": "€115.97 Original price was: €115.97. €95.99 Current price is: €95.99. incl. VAT",
+      "addToCartButton": true,
+      "imageLoads": true,
+      "errors": []
+    },
+    {
+      "name": "Day + Night Duo",
+      "url": "https://luxemantra.ie/product/day-night-duo/",
+      "inStock": true,
+      "onSale": true,
+      "price": 63.99,
+      "regular": 75.98,
+      "priceShown": "€75.98 Original price was: €75.98. €63.99 Current price is: €63.99. incl. VAT",
+      "addToCartButton": true,
+      "imageLoads": true,
+      "errors": []
+    },
+    {
+      "name": "Sun Protect+",
+      "url": "https://luxemantra.ie/product/spf-moisturiser-ireland/",
+      "inStock": true,
+      "onSale": false,
+      "price": 32.99,
+      "regular": 32.99,
+      "priceShown": "€32.99 incl. VAT",
+      "addToCartButton": true,
+      "imageLoads": true,
+      "errors": []
+    },
+    {
+      "name": "Reset+",
+      "url": "https://luxemantra.ie/product/peptide-night-cream/",
+      "inStock": true,
+      "onSale": false,
+      "price": 42.99,
+      "regular": 42.99,
+      "priceShown": "€42.99 incl. VAT",
+      "addToCartButton": true,
+      "imageLoads": true,
+      "errors": []
+    },
+    {
+      "name": "Radiance Mantra",
+      "url": "https://luxemantra.ie/product/aha-face-cream/",
+      "inStock": true,
+      "onSale": false,
+      "price": 39.99,
+      "regular": 39.99,
+      "priceShown": "€39.99 incl. VAT",
+      "addToCartButton": true,
+      "imageLoads": true,
+      "errors": []
+    }
+  ],
+  "cartCheckout": {
+    "addToCart": "ok",
+    "cart": {
+      "lineTotals": [
+        "€95.99",
+        "€32.99"
+      ],
+      "subtotal": 128.98,
+      "sumLines": 128.98
+    },
+    "quantityUpdate": {
+      "before": 128.98,
+      "after": 161.97
+    },
+    "coupon": {
+      "code": "XMAS20",
+      "discount": 32.39,
+      "expected": 32.39
+    },
+    "removeItem": "ok",
+    "checkout": {
+      "methods": [
+        "woocommerce_payments",
+        "woocommerce_payments_klarna"
+      ],
+      "stripeFrames": 8,
+      "expressCheckoutVisible": true,
+      "paypalVisible": false,
+      "shippingRow": "none",
+      "total": "Total €76.79 (includes €14.36 VAT)"
+    },
+    "errors": [],
+    "knownIssues": [
+      "PayPal client token still failing (known, left as-is)"
+    ]
+  },
+  "account": {
+    "login": true,
+    "register": true,
+    "privacyHref": "https://luxemantra.ie/skincare-privacy-ireland/",
+    "reset": true
+  },
+  "homepage": {
+    "videoStatus": 200,
+    "christmasBannerVisible": true,
+    "today": "2026-12-04"
+  },
+  "mobile": {
+    "menuOpens": true,
+    "horizontalOverflow": {
+      "/": false,
+      "/product/ultimate-skin-trio-ireland/": false,
+      "/luxe-mantra-cart/": false
+    }
+  }
+}

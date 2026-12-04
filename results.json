@@ -1,0 +1,540 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+      "/home/runner/work/luxemantra-site-check/luxemantra-site-check/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/playwright.config.ts",
+    "rootDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/raghavkausshik/luxemantra-site-check/commit/591a67efcecc800d5824364ee650246791887631",
+        "commitHash": "591a67efcecc800d5824364ee650246791887631",
+        "buildHref": "https://github.com/raghavkausshik/luxemantra-site-check/actions/runs/47439790860"
+      },
+      "gitCommit": {
+        "shortHash": "591a67e",
+        "hash": "591a67efcecc800d5824364ee650246791887631",
+        "subject": "Add files via upload",
+        "body": "Add files via upload",
+        "author": {
+          "name": "raghavkausshik",
+          "email": "78432285+raghavkausshik@users.noreply.github.com",
+          "time": 1796303202000
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "time": 1796303202000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/raghavkausshik/luxemantra-site-check/commit/591a67efcecc800d5824364ee650246791887631",
+            "commitHash": "591a67efcecc800d5824364ee650246791887631",
+            "buildHref": "https://github.com/raghavkausshik/luxemantra-site-check/actions/runs/47439790860"
+          },
+          "gitCommit": {
+            "shortHash": "591a67e",
+            "hash": "591a67efcecc800d5824364ee650246791887631",
+            "subject": "Add files via upload",
+            "body": "Add files via upload",
+            "author": {
+              "name": "raghavkausshik",
+              "email": "78432285+raghavkausshik@users.noreply.github.com",
+              "time": 1796303202000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1796303202000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/tests",
+        "testIgnore": [
+          "/mobile\\.spec/"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/raghavkausshik/luxemantra-site-check/commit/591a67efcecc800d5824364ee650246791887631",
+            "commitHash": "591a67efcecc800d5824364ee650246791887631",
+            "buildHref": "https://github.com/raghavkausshik/luxemantra-site-check/actions/runs/47439790860"
+          },
+          "gitCommit": {
+            "shortHash": "591a67e",
+            "hash": "591a67efcecc800d5824364ee650246791887631",
+            "subject": "Add files via upload",
+            "body": "Add files via upload",
+            "author": {
+              "name": "raghavkausshik",
+              "email": "78432285+raghavkausshik@users.noreply.github.com",
+              "time": 1796303202000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1796303202000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/mobile\\.spec/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/raghavkausshik/luxemantra-site-check/commit/591a67efcecc800d5824364ee650246791887631",
+            "commitHash": "591a67efcecc800d5824364ee650246791887631",
+            "buildHref": "https://github.com/raghavkausshik/luxemantra-site-check/actions/runs/47439790860"
+          },
+          "gitCommit": {
+            "shortHash": "591a67e",
+            "hash": "591a67efcecc800d5824364ee650246791887631",
+            "subject": "Add files via upload",
+            "body": "Add files via upload",
+            "author": {
+              "name": "raghavkausshik",
+              "email": "78432285+raghavkausshik@users.noreply.github.com",
+              "time": 1796303202000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1796303202000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "name": "desktop",
+        "testDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/tests",
+        "snapshotDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/tests",
+        "testIgnore": {},
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 300000,
+        "use": {
+          "baseURL": "https://luxemantra.ie",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "locale": "en-IE",
+          "timezoneId": "Europe/Dublin",
+          "navigationTimeout": 60000,
+          "actionTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/raghavkausshik/luxemantra-site-check/commit/591a67efcecc800d5824364ee650246791887631",
+            "commitHash": "591a67efcecc800d5824364ee650246791887631",
+            "buildHref": "https://github.com/raghavkausshik/luxemantra-site-check/actions/runs/47439790860"
+          },
+          "gitCommit": {
+            "shortHash": "591a67e",
+            "hash": "591a67efcecc800d5824364ee650246791887631",
+            "subject": "Add files via upload",
+            "body": "Add files via upload",
+            "author": {
+              "name": "raghavkausshik",
+              "email": "78432285+raghavkausshik@users.noreply.github.com",
+              "time": 1796303202000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1796303202000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "name": "mobile",
+        "testDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/tests",
+        "snapshotDir": "/home/runner/work/luxemantra-site-check/luxemantra-site-check/tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "https://luxemantra.ie",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "locale": "en-IE",
+          "timezoneId": "Europe/Dublin",
+          "navigationTimeout": 60000,
+          "actionTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "results/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "1-crawl.spec.ts",
+      "file": "1-crawl.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "crawl: every page returns 200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 46702,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:37:51.337Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d7cc88a6017ca1c99d08-69f96fcda4ff0ca678b2",
+          "file": "1-crawl.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "2-products.spec.ts",
+      "file": "2-products.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "products: each product page has price, image and Add to cart",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11740,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:38:38.271Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b4045130d5f82344a74-bd57898131b1f63897d3",
+          "file": "2-products.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "3-cart-checkout.spec.ts",
+      "file": "3-cart-checkout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "cart and checkout: add, update, coupon, payment methods",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 60307,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:38:50.030Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ebc0295ac2e681dd80c5-eff3925da58832ae7ed5",
+          "file": "3-cart-checkout.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "4-account.spec.ts",
+      "file": "4-account.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "account: login, register and lost-password forms render",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2934,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:39:50.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f94869bd39c7bd511f2f-890d388b66d7a4effe93",
+          "file": "4-account.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "homepage: video and key sections load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1495,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:39:53.295Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f94869bd39c7bd511f2f-37d00b7b20ef553556b3",
+          "file": "4-account.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts",
+      "file": "mobile.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mobile: menu opens and key pages fit the screen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:39:55.229Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e79c838550b25e92508e-822c0e4c7785a5a5d6be",
+          "file": "mobile.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T22:37:50.863Z",
+    "duration": 159343.28399999999,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
